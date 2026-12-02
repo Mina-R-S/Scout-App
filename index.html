@@ -197,6 +197,11 @@
             color: #fff;
         }
 
+        .btn-secondary-gray {
+            background-color: #475569;
+            color: #f8fafc;
+        }
+
         .btn-action {
             width: auto;
             padding: 6px 10px;
@@ -509,19 +514,20 @@
 
             <div class="section-block" id="stage-export-section">
                 <div class="section-title"><i class="fa-solid fa-file-excel" style="color:var(--success)"></i> استخراج أسماء وأكواد مرحلة</div>
-                <p style="font-size:.82rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">ينزّل ملف Excel بأسماء وأكواد المرحلة المختارة.</p>
+                <p style="font-size:.82rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">ينزّل ملف Excel بأسماء وأكواد المرحلة المطلوبة، أو تصدير كامل المخدومين.</p>
                 <div class="form-group">
                     <label class="form-label" for="data-export-stage">المرحلة المطلوب استخراجها</label>
                     <select class="form-select" id="data-export-stage">
                         <option value="براعم">براعم</option>
-                        <option value="أشبال (أ)">أشبال أ</option>
-                        <option value="أشبال (ب)">أشبال ب</option>
+                        <option value="أشبال (أ)">أشبال (أ)</option>
+                        <option value="أشبال (ب)">أشبال (ب)</option>
                         <option value="كشاف">كشاف</option>
                         <option value="متقدم">متقدم</option>
                         <option value="جوالة">جوالة</option>
                     </select>
                 </div>
                 <button class="btn btn-primary" id="export-stage-btn" onclick="window.exportStageMembers()"><i class="fa-solid fa-file-excel"></i> استخراج بيانات المرحلة</button>
+                <button class="btn btn-secondary-gray" id="export-all-makhdomin-btn" style="margin-top:8px;" onclick="window.exportAllMakhdomin()"><i class="fa-solid fa-table"></i> تصدير كل المخدومين Excel</button>
                 <div id="stage-export-status" style="font-size:.82rem;color:var(--text-muted);margin-top:8px;" aria-live="polite"></div>
             </div>
 
@@ -610,7 +616,8 @@
 
             <div class="section-block">
                 <div class="section-title"><i class="fa-solid fa-file-excel"></i> تقرير الحضور الأسبوعي أو الشهري</div>
-                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;line-height:1.8;">كل مخدوم في صف مستقل، وكل جلسة في عمود مستقل. يظهر «حاضر» أو «غائب» فقط إذا كانت مرحلة المخدوم ضمن مراحل الجلسة، وتظل الخانة فارغة إذا لم تكن مرحلته مشاركة. حذف التقرير بعد التصدير يحذف الجلسات المؤكدة المحددة فقط، ولا يحذف بيانات الأعضاء أو المسودات.</p>
+                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;line-height:1.8;">اختار المرحلة (أو «كل المراحل») ونوع التقرير والفترة. كل مخدوم في صف مستقل، وكل جلسة في عمود مستقل. حذف التقرير بعد التصدير يحذف الجلسات المؤكدة المحددة فقط، ولا يحذف بيانات الأعضاء أو المسودات.</p>
+                <div class="form-group"><label class="form-label" for="report-stage">المرحلة</label><select id="report-stage" class="form-select" onchange="window.updateReportPeriodUI()"><option value="ALL">كل المراحل</option><option value="براعم">براعم</option><option value="أشبال (أ)">أشبال (أ)</option><option value="أشبال (ب)">أشبال (ب)</option><option value="كشاف">كشاف</option><option value="متقدم">متقدم</option><option value="جوالة">جوالة</option></select></div>
                 <div class="form-group"><label class="form-label" for="report-period-type">نوع التقرير</label><select id="report-period-type" class="form-select" onchange="window.updateReportPeriodUI()"><option value="month">شهري</option><option value="week">أسبوعي (7 أيام من تاريخ البداية)</option></select></div>
                 <div class="form-group" id="report-month-group"><label class="form-label" for="report-month">الشهر المطلوب</label><input type="month" id="report-month" class="form-control"></div>
                 <div class="form-group" id="report-week-group" style="display:none;"><label class="form-label" for="report-week-start">أول يوم في الأسبوع المطلوب</label><input type="date" id="report-week-start" class="form-control"><p style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">سيشمل التقرير هذا التاريخ والستة أيام التالية.</p></div>
@@ -774,10 +781,17 @@
                 const aliases = {
                     'براعم': 'براعم',
                     'اشبال ا': 'أشبال (أ)', 'اشبال (ا)': 'أشبال (أ)', 'اشبال أ': 'أشبال (أ)', 'أشبال أ': 'أشبال (أ)', 'أشبال (أ)': 'أشبال (أ)',
-                    'اشبال ب': 'أشبال (ب)', 'اشبال (ب)': 'أشبال (ب)', 'أشبال ب': 'أشبال (ب)', 'أشبال (ب)': 'أشبال (ب)',
+                    'اشبال ب': 'أشبال (ب)', 'اشبال (ب)': 'أشبال (ب)', 'اشبال ب': 'أشبال (ب)', 'أشبال (ب)': 'أشبال (ب)',
                     'كشاف': 'كشاف', 'متقدم': 'متقدم', 'جواله': 'جوالة', 'جوالة': 'جوالة'
                 };
                 return aliases[value] || value;
+            }
+
+            function sanitizeFilePart(value) {
+                return String(value || '')
+                    .replace(/[\\/:*?"<>|]/g, '-')
+                    .replace(/[()]/g, '')
+                    .replace(/\s+/g, '_');
             }
 
             function getSchoolYearInfo(now = new Date()) {
@@ -875,6 +889,13 @@
                 return { start: startValue, end: localDateKey(endDate), startMs: startDate.getTime(), endExclusiveMs: endExclusiveDate.getTime(), key: `week:${startValue}`, label: `${startValue} إلى ${localDateKey(endDate)}` };
             }
 
+            function selectedReportStage() {
+                const raw = document.getElementById('report-stage')?.value || 'ALL';
+                if (raw === 'ALL') return 'ALL';
+                const normalized = normalizeStage(raw);
+                return STAGES.includes(normalized) ? normalized : 'ALL';
+            }
+
             function selectedReportRange() {
                 const type = document.getElementById('report-period-type')?.value || 'month';
                 return type === 'week' ? weekRange(document.getElementById('report-week-start')?.value || '') : monthRange(selectedReportMonth());
@@ -900,13 +921,15 @@
                 if (weekGroup) weekGroup.style.display = type === 'week' ? 'block' : 'none';
                 let key = null;
                 try { key = selectedReportRange().key; } catch (_) {}
-                if (key !== exportedPeriodInThisSession) setMonthlyReportStatus('اختار الفترة ثم صدّر تقريرها قبل حذف أي سجلات.', false);
+                if (key !== exportedPeriodInThisSession) setMonthlyReportStatus('اختار المرحلة والفترة ثم صدّر تقريرها قبل حذف أي سجلات.', false);
                 else if (key) setMonthlyReportStatus('تم تصدير هذه الفترة في الجلسة الحالية. تأكد من سلامة ملف Excel قبل الحذف.', true);
             };
 
             window.exportMonthlyReport = async function() {
                 let range;
                 try { range = selectedReportRange(); } catch (err) { alert(err.message); return; }
+                const targetStage = selectedReportStage();
+                const stageLabel = targetStage === 'ALL' ? 'كل المراحل' : targetStage;
                 if (typeof XLSX === 'undefined') { alert('مكتبة إنشاء Excel لم يتم تحميلها.'); return; }
                 const btn = document.getElementById('export-month-btn');
                 if (btn) { btn.disabled = true; btn.innerText = 'جاري تجهيز التقرير...'; }
@@ -918,59 +941,86 @@
                         db.collection(COLLECTION_ATTENDANCE).where('date', '>=', range.start).where('date', '<=', range.end).get()
                     ]);
                     const phonesMap = new Map(phonesSnap.docs.map(d => [d.id, d.data().phone]));
-                    const people = peopleSnap.docs.map(doc => ({ id: doc.id, phone: phonesMap.get(doc.id) || '', ...doc.data() }))
+                    const allPeople = peopleSnap.docs.map(doc => ({ id: doc.id, phone: phonesMap.get(doc.id) || '', ...doc.data() }))
                         .sort((a, b) => (parseInt(a.code, 10) || 0) - (parseInt(b.code, 10) || 0));
+                    const filteredPeople = targetStage === 'ALL'
+                        ? allPeople
+                        : allPeople.filter(person => normalizeStage(person.stage) === targetStage);
+
                     const sessions = sessionsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
                         .filter(s => s.recordType === 'session' && s.status === 'confirmed' && s.date)
                         .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
-                    const peopleById = new Map(people.map(person => [person.id, person]));
+                    const peopleById = new Map(allPeople.map(person => [person.id, person]));
                     const sessionColumns = sessions.map((s, index) => ({
                         id: s.id,
                         key: `${s.date} (${(s.selectedStages || []).join(' + ')})${sessions.filter(x => x.date === s.date).length > 1 ? ` #${index + 1}` : ''}`,
                         rosterIds: new Set((s.roster || []).map(p => p.id)),
                         presentIds: new Set(s.presentIds || [])
                     }));
-                    const summaryRows = people.map(person => {
+
+                    let stagePresentCount = 0;
+                    let stageAbsentCount = 0;
+                    const summaryRows = filteredPeople.map(person => {
                         const row = { 'كود المخدوم': person.code || '', 'اسم المخدوم': person.name || '', 'المرحلة': person.stage || '', 'الهاتف': person.phone || '', 'عدد مرات الحضور': 0, 'عدد مرات الغياب': 0 };
                         sessionColumns.forEach(col => {
                             if (!col.rosterIds.has(person.id)) { row[col.key] = ''; return; }
-                            if (col.presentIds.has(person.id)) { row[col.key] = 'حاضر'; row['عدد مرات الحضور']++; }
-                            else { row[col.key] = 'غائب'; row['عدد مرات الغياب']++; }
+                            if (col.presentIds.has(person.id)) {
+                                row[col.key] = 'حاضر';
+                                row['عدد مرات الحضور']++;
+                                stagePresentCount++;
+                            } else {
+                                row[col.key] = 'غائب';
+                                row['عدد مرات الغياب']++;
+                                stageAbsentCount++;
+                            }
                         });
                         return row;
                     });
+
                     const detailRows = [];
                     sessions.forEach(session => {
                         const present = new Set(session.presentIds || []);
                         (session.roster || []).forEach(snapshot => {
                             const person = peopleById.get(snapshot.id);
+                            const personStage = normalizeStage(person?.stage || snapshot.stage || '');
+                            if (targetStage !== 'ALL' && personStage !== targetStage) return;
                             detailRows.push({
                                 'التاريخ': session.date,
                                 'المراحل المشاركة': (session.selectedStages || []).join(' + '),
                                 'كود المخدوم': snapshot.code || person?.code || '',
                                 'اسم المخدوم': snapshot.name || person?.name || 'مخدوم غير موجود حالياً',
-                                'المرحلة وقت الاجتماع': snapshot.stage || '',
+                                'المرحلة': person?.stage || snapshot.stage || '',
                                 'الحالة': present.has(snapshot.id) ? 'حاضر' : 'غائب'
                             });
                         });
                     });
-                    const totals = getSessionTotals(sessions);
+
+                    const allTotals = getSessionTotals(sessions);
+                    const totalPresent = targetStage === 'ALL' ? allTotals.present : stagePresentCount;
+                    const totalAbsent = targetStage === 'ALL' ? allTotals.absent : stageAbsentCount;
+
                     const statsRows = [
+                        { 'البند': 'المرحلة', 'القيمة': stageLabel },
                         { 'البند': 'نوع الفترة', 'القيمة': range.key.startsWith('week:') ? 'أسبوعي' : 'شهري' },
                         { 'البند': 'الفترة', 'القيمة': range.label },
-                        { 'البند': 'عدد المخدومين الحاليين', 'القيمة': people.length },
+                        { 'البند': 'عدد المخدومين', 'القيمة': filteredPeople.length },
                         { 'البند': 'عدد الجلسات المؤكدة', 'القيمة': sessions.length },
-                        { 'البند': 'إجمالي الحضور', 'القيمة': totals.present },
-                        { 'البند': 'إجمالي الغياب', 'القيمة': totals.absent }
+                        { 'البند': 'إجمالي الحضور', 'القيمة': totalPresent },
+                        { 'البند': 'إجمالي الغياب', 'القيمة': totalAbsent }
                     ];
+
                     const workbook = XLSX.utils.book_new();
                     XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(summaryRows.length ? summaryRows : [{ 'ملاحظة': 'لا توجد بيانات' }]), 'ملخص الحضور والغياب');
                     XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(detailRows.length ? detailRows : [{ 'ملاحظة': 'لا توجد جلسات مؤكدة في الفترة' }]), 'السجل التفصيلي');
                     XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(statsRows), 'الإحصائيات');
-                    XLSX.writeFile(workbook, `تقرير_الحضور_${range.key.startsWith('week:') ? range.start.replace(/-/g, '') : range.label}.xlsx`);
+
+                    const periodPart = range.key.startsWith('week:') ? range.start.replace(/-/g, '') : range.label;
+                    const stagePart = targetStage === 'ALL' ? '' : `_${sanitizeFilePart(targetStage)}`;
+                    XLSX.writeFile(workbook, `تقرير_الحضور${stagePart}_${periodPart}.xlsx`);
+
                     exportedPeriodInThisSession = range.key;
                     exportedRecordIds = { sessions: sessions.map(s => s.id) };
-                    setMonthlyReportStatus(`تم إنشاء تقرير الفترة ${range.label} ويحتوي على ${sessions.length} جلسة مؤكدة.`, sessions.length > 0);
+                    setMonthlyReportStatus(`تم إنشاء تقرير (${stageLabel}) للفترة ${range.label} ويحتوي على ${sessions.length} جلسة مؤكدة.`, sessions.length > 0);
                 } catch (err) {
                     console.error('Report export error:', err);
                     setMonthlyReportStatus('فشل إنشاء التقرير.', false);
@@ -1017,7 +1067,8 @@
             window.exportStageMembers = function() {
                 const btn = document.getElementById('export-stage-btn');
                 const status = document.getElementById('stage-export-status');
-                const selectedStage = document.getElementById('data-export-stage')?.value;
+                const rawStage = document.getElementById('data-export-stage')?.value;
+                const selectedStage = normalizeStage(rawStage);
                 if (!selectedStage || !STAGES.includes(selectedStage)) {
                     alert('اختار مرحلة صحيحة أولاً.');
                     return;
@@ -1041,7 +1092,7 @@
                     const sheet = XLSX.utils.json_to_sheet(people, { header: ['الاسم', 'الكود'] });
                     sheet['!cols'] = [{ wch: 32 }, { wch: 14 }];
                     XLSX.utils.book_append_sheet(workbook, sheet, 'الأسماء والأكواد');
-                    const safeStage = selectedStage.replace(/[\\/:*?"<>|]/g, '-').replace(/[()]/g, '').replace(/\s+/g, '_');
+                    const safeStage = sanitizeFilePart(selectedStage);
                     XLSX.writeFile(workbook, `أسماء_وأكواد_${safeStage}.xlsx`);
                     if (status) status.textContent = `تم تجهيز ملف ${selectedStage}.`;
                 } catch (err) {
@@ -1050,6 +1101,40 @@
                     alert('تعذر استخراج بيانات المرحلة: ' + (err.message || err));
                 } finally {
                     if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-excel"></i> استخراج بيانات المرحلة'; }
+                }
+            };
+
+            window.exportAllMakhdomin = function() {
+                const btn = document.getElementById('export-all-makhdomin-btn');
+                const status = document.getElementById('stage-export-status');
+                if (typeof XLSX === 'undefined') {
+                    alert('مكتبة Excel لم يتم تحميلها.');
+                    return;
+                }
+                if (btn) { btn.disabled = true; btn.innerText = 'جاري تجهيز الملف...'; }
+                try {
+                    const people = localCache.makhdomin.map(person => ({
+                        'الاسم': String(person.name || ''),
+                        'الكود': person.code ?? '',
+                        'المرحلة': String(person.stage || '')
+                    }));
+                    if (!people.length) {
+                        if (status) status.textContent = 'لا توجد بيانات مخدومين للتصدير.';
+                        alert('لا توجد بيانات مخدومين للتصدير.');
+                        return;
+                    }
+                    const workbook = XLSX.utils.book_new();
+                    const sheet = XLSX.utils.json_to_sheet(people, { header: ['الاسم', 'الكود', 'المرحلة'] });
+                    sheet['!cols'] = [{ wch: 32 }, { wch: 14 }, { wch: 18 }];
+                    XLSX.utils.book_append_sheet(workbook, sheet, 'كل المخدومين');
+                    XLSX.writeFile(workbook, `كل_المخدومين_${localDateKey()}.xlsx`);
+                    if (status) status.textContent = `تم تصدير ملف كل المخدومين (${people.length} مخدوم).`;
+                } catch (err) {
+                    console.error('All makhdomin export error:', err);
+                    if (status) status.textContent = 'فشل تصدير كل المخدومين.';
+                    alert('تعذر تصدير كل المخدومين: ' + (err.message || err));
+                } finally {
+                    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-table"></i> تصدير كل المخدومين Excel'; }
                 }
             };
 
