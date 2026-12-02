@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -191,6 +192,8 @@
             gap: 8px;
             font-size: 0.9rem;
         }
+
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
         .btn-primary {
             background-color: var(--primary-blue);
@@ -504,7 +507,7 @@
                                 <th>الاسم</th>
                                 <th>المرحلة</th>
                                 <th>الهاتف</th>
-                                <th>حذف</th>
+                                <th>إجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="makhdomin-table-body"></tbody>
@@ -576,7 +579,7 @@
         <div id="page-attendance" class="page">
             <div class="section-block" style="margin-top:16px;">
                 <div class="section-title"><i class="fa-solid fa-calendar-check"></i> إنشاء جلسة حضور جديدة</div>
-                <p style="font-size:.82rem;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">اختار تاريخ الاجتماع والمراحل المشاركة. عند فتح جلسة موجودة في نفس التاريخ، ستُدمج المراحل الجديدة مع المسودة المفتوحة. المرحلة التي تم اعتمادها في جلسة مقفولة لا يمكن تسجيلها مرة أخرى في التاريخ نفسه.</p>
+                <p style="font-size:.82rem;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">اختار تاريخ الاجتماع والمراحل المشاركة. يمكنك فتح أكثر من جلسة في نفس اليوم لفئات مختلفة، وإذا فتحت مرحلة مسجلة بالفعل في نفس اليوم سيتم دمج الحاضرين تلقائياً دون تكرار الغياب.</p>
                 <div class="form-group"><label class="form-label" for="attendance-session-date">تاريخ الاجتماع</label><input type="date" id="attendance-session-date" class="form-control"></div>
                 <div class="form-group"><label class="form-label">المراحل المشاركة (يمكن اختيار أكثر من مرحلة)</label>
                     <div id="attendance-stage-options" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -601,7 +604,7 @@
                 <button class="btn btn-primary" style="background:var(--success);margin-top:14px;" id="confirm-attendance-session-btn" onclick="window.confirmAttendanceSession()"><i class="fa-solid fa-lock"></i> تأكيد انتهاء تسجيل اليوم وقفل الجلسة</button>
                 <button class="btn" style="background:#475569;color:#fff;margin-top:8px;" onclick="window.saveAttendanceDraftAndExit()"><i class="fa-solid fa-floppy-disk"></i> حفظ كمسودة والخروج</button>
                 <button class="btn btn-danger" style="margin-top:8px;" onclick="window.discardAttendanceDraft()"><i class="fa-solid fa-trash"></i> إلغاء المسودة نهائيًا</button>
-                <p style="font-size:.75rem;color:var(--text-muted);line-height:1.7;margin-top:10px;">عند التأكيد: كل عضو ضمن المراحل المحددة وغير موجود في قائمة الحاضرين سيُسجل غائبًا. بعد التأكيد لا يمكن تعديل الجلسة.</p>
+                <p style="font-size:.75rem;color:var(--text-muted);line-height:1.7;margin-top:10px;">عند التأكيد: كل عضو ضمن المراحل المحددة وغير موجود في قائمة الحاضرين سيُسجل غائبًا، وإذا سبق تأكيد نفس المرحلة في هذا اليوم فسيتم دمج الحضور معها تلقائياً.</p>
             </div>
 
             <div class="section-block">
@@ -616,7 +619,7 @@
 
             <div class="section-block">
                 <div class="section-title"><i class="fa-solid fa-file-excel"></i> تقرير الحضور الأسبوعي أو الشهري</div>
-                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;line-height:1.8;">اختار المرحلة (أو «كل المراحل») ونوع التقرير والفترة. كل مخدوم في صف مستقل، وكل جلسة في عمود مستقل. حذف التقرير بعد التصدير يحذف الجلسات المؤكدة المحددة فقط، ولا يحذف بيانات الأعضاء أو المسودات.</p>
+                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;line-height:1.8;">اختار المرحلة (أو «كل المراحل») ونوع التقرير والفترة. كل مخدوم في صف مستقل، وكل جلسة في عمود مستقل. حذف التقرير بعد التصدير يحذف الجلسات المؤكدة المصدّرة فقط، ولا يحذف بيانات الأعضاء أو المسودات.</p>
                 <div class="form-group"><label class="form-label" for="report-stage">المرحلة</label><select id="report-stage" class="form-select" onchange="window.updateReportPeriodUI()"><option value="ALL">كل المراحل</option><option value="براعم">براعم</option><option value="أشبال (أ)">أشبال (أ)</option><option value="أشبال (ب)">أشبال (ب)</option><option value="كشاف">كشاف</option><option value="متقدم">متقدم</option><option value="جوالة">جوالة</option></select></div>
                 <div class="form-group"><label class="form-label" for="report-period-type">نوع التقرير</label><select id="report-period-type" class="form-select" onchange="window.updateReportPeriodUI()"><option value="month">شهري</option><option value="week">أسبوعي (7 أيام من تاريخ البداية)</option></select></div>
                 <div class="form-group" id="report-month-group"><label class="form-label" for="report-month">الشهر المطلوب</label><input type="month" id="report-month" class="form-control"></div>
@@ -636,6 +639,7 @@
             </div>
             <form id="add-form" onsubmit="window.handleFormSubmit(event)">
                 <input type="hidden" id="form-type" value="makhdom">
+                <input type="hidden" id="edit-makhdom-id" value="">
                 
                 <div class="form-group">
                     <label class="form-label" id="label-name">الاسم بالكامل</label>
@@ -726,10 +730,9 @@
             const COLLECTION_PHONES = 'scout_phones_v3';
             const COLLECTION_KHODAM = 'scout_khodam_v3';
             const COLLECTION_ATTENDANCE = 'scout_attendance_v3';
-            const COLLECTION_EFTIQAD = 'scout_eftiqad_v1'; // أرشيف قديم غير مستخدم في النظام الجديد
+            const COLLECTION_EFTIQAD = 'scout_eftiqad_v1';
             const COUNTER_DOC = 'scout_settings/makhdomin_counter';
             const SETTINGS_COLLECTION = 'scout_settings';
-            const SEASON_PROMOTION_DOC = 'season_promotion';
             
             const SCHOOL_YEAR_START_MONTH = 8;
             const PAGE_SIZE = 50;
@@ -753,6 +756,7 @@
             let attendanceSessionBusy = false;
             let attendanceUnsubscribe = null;
             let backupDownloadedAtMs = 0;
+            let counterSynced = false;
 
             function localDateKey(date = new Date()) {
                 const y = date.getFullYear();
@@ -835,6 +839,23 @@
                 }, { present: 0, absent: 0 });
             }
 
+            async function syncCounterWithHighestCode() {
+                if (counterSynced) return;
+                counterSynced = true;
+                try {
+                    const highest = localCache.makhdomin.reduce((max, m) => Math.max(max, parseInt(m.code, 10) || 0), 0);
+                    if (!highest) return;
+                    const counterRef = db.doc(COUNTER_DOC);
+                    await db.runTransaction(async tx => {
+                        const snap = await tx.get(counterRef);
+                        const curr = snap.exists ? (parseInt(snap.data().lastCode, 10) || 0) : 0;
+                        if (curr < highest) tx.set(counterRef, { lastCode: highest }, { merge: true });
+                    });
+                } catch (e) {
+                    console.warn('Counter sync note:', e);
+                }
+            }
+
             function queueRender(parts = []) {
                 if (renderQueued) return;
                 renderQueued = true;
@@ -874,7 +895,7 @@
                 const start = `${year}-${String(month).padStart(2, '0')}-01`;
                 const endDate = new Date(year, month, 0);
                 const end = localDateKey(endDate);
-                return { start, end, startMs: new Date(year, month - 1, 1).getTime(), endExclusiveMs: new Date(year, month, 1).getTime(), key: `month:${monthValue}`, label: monthValue };
+                return { start, end, key: `month:${monthValue}`, label: monthValue };
             }
 
             function weekRange(startValue) {
@@ -884,9 +905,7 @@
                 if (localDateKey(startDate) !== startValue) throw new Error('تاريخ بداية الأسبوع غير صحيح.');
                 const endDate = new Date(year, month - 1, day);
                 endDate.setDate(endDate.getDate() + 6);
-                const endExclusiveDate = new Date(year, month - 1, day);
-                endExclusiveDate.setDate(endExclusiveDate.getDate() + 7);
-                return { start: startValue, end: localDateKey(endDate), startMs: startDate.getTime(), endExclusiveMs: endExclusiveDate.getTime(), key: `week:${startValue}`, label: `${startValue} إلى ${localDateKey(endDate)}` };
+                return { start: startValue, end: localDateKey(endDate), key: `week:${startValue}`, label: `${startValue} إلى ${localDateKey(endDate)}` };
             }
 
             function selectedReportStage() {
@@ -920,7 +939,7 @@
                 if (monthGroup) monthGroup.style.display = type === 'month' ? 'block' : 'none';
                 if (weekGroup) weekGroup.style.display = type === 'week' ? 'block' : 'none';
                 let key = null;
-                try { key = selectedReportRange().key; } catch (_) {}
+                try { key = `${selectedReportStage()}|${selectedReportRange().key}`; } catch (_) {}
                 if (key !== exportedPeriodInThisSession) setMonthlyReportStatus('اختار المرحلة والفترة ثم صدّر تقريرها قبل حذف أي سجلات.', false);
                 else if (key) setMonthlyReportStatus('تم تصدير هذه الفترة في الجلسة الحالية. تأكد من سلامة ملف Excel قبل الحذف.', true);
             };
@@ -949,6 +968,7 @@
 
                     const sessions = sessionsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
                         .filter(s => s.recordType === 'session' && s.status === 'confirmed' && s.date)
+                        .filter(s => targetStage === 'ALL' || (s.selectedStages || []).some(st => normalizeStage(st) === targetStage))
                         .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
                     const peopleById = new Map(allPeople.map(person => [person.id, person]));
                     const sessionColumns = sessions.map((s, index) => ({
@@ -1018,7 +1038,7 @@
                     const stagePart = targetStage === 'ALL' ? '' : `_${sanitizeFilePart(targetStage)}`;
                     XLSX.writeFile(workbook, `تقرير_الحضور${stagePart}_${periodPart}.xlsx`);
 
-                    exportedPeriodInThisSession = range.key;
+                    exportedPeriodInThisSession = `${targetStage}|${range.key}`;
                     exportedRecordIds = { sessions: sessions.map(s => s.id) };
                     setMonthlyReportStatus(`تم إنشاء تقرير (${stageLabel}) للفترة ${range.label} ويحتوي على ${sessions.length} جلسة مؤكدة.`, sessions.length > 0);
                 } catch (err) {
@@ -1033,8 +1053,9 @@
             window.resetMonthlyRecords = async function() {
                 let range;
                 try { range = selectedReportRange(); } catch (err) { alert(err.message); return; }
-                if (range.key !== exportedPeriodInThisSession || !exportedRecordIds.sessions.length) {
-                    alert('صدّر تقرير الفترة المحددة أولاً.'); return;
+                const currentKey = `${selectedReportStage()}|${range.key}`;
+                if (currentKey !== exportedPeriodInThisSession || !exportedRecordIds.sessions.length) {
+                    alert('صدّر تقرير المرحلة والفترة المحددة أولاً.'); return;
                 }
                 if (!confirm(`تأكيد نهائي: سيتم حذف الجلسات المؤكدة التي دخلت في تقرير ${range.label} فقط. لن يتم حذف الأعضاء أو الهواتف أو المسودات.`)) return;
                 const btn = document.getElementById('reset-month-btn');
@@ -1116,7 +1137,9 @@
                     const people = localCache.makhdomin.map(person => ({
                         'الاسم': String(person.name || ''),
                         'الكود': person.code ?? '',
-                        'المرحلة': String(person.stage || '')
+                        'المرحلة': String(person.stage || ''),
+                        'تاريخ الميلاد': String(person.dob || ''),
+                        'الهاتف': String(localCache.phones.get(person.id) || '')
                     }));
                     if (!people.length) {
                         if (status) status.textContent = 'لا توجد بيانات مخدومين للتصدير.';
@@ -1124,8 +1147,8 @@
                         return;
                     }
                     const workbook = XLSX.utils.book_new();
-                    const sheet = XLSX.utils.json_to_sheet(people, { header: ['الاسم', 'الكود', 'المرحلة'] });
-                    sheet['!cols'] = [{ wch: 32 }, { wch: 14 }, { wch: 18 }];
+                    const sheet = XLSX.utils.json_to_sheet(people, { header: ['الاسم', 'الكود', 'المرحلة', 'تاريخ الميلاد', 'الهاتف'] });
+                    sheet['!cols'] = [{ wch: 32 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 16 }];
                     XLSX.utils.book_append_sheet(workbook, sheet, 'كل المخدومين');
                     XLSX.writeFile(workbook, `كل_المخدومين_${localDateKey()}.xlsx`);
                     if (status) status.textContent = `تم تصدير ملف كل المخدومين (${people.length} مخدوم).`;
@@ -1172,16 +1195,15 @@
                 }
                 if (!confirm('سيتم حساب المرحلة المناسبة لكل مخدوم. هل تريد المتابعة؟')) return;
                 if (btn) { btn.disabled = true; btn.innerText = 'جاري مراجعة البيانات...'; }
-                let runId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-                const jobRef = db.collection(SETTINGS_COLLECTION).doc(SEASON_PROMOTION_DOC);
                 try {
                     const schoolYear = getSchoolYearInfo();
                     const peopleSnap = await db.collection(COLLECTION_MAKHDOMIN).get();
                     const people = peopleSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                     const { plans, skipped } = buildPromotionPlan(people, schoolYear.startYear);
-                    if (!confirm(`السنة الدراسية ${schoolYear.key}\nعدد المخدومين: ${people.length}\nعدد من ستتغير مرحلتهم: ${plans.length}\n\nتأكيد بدء النقل؟`)) return;
+                    const totalSkipped = skipped.missingDob + skipped.underAge;
+                    const skippedText = totalSkipped ? `\nمخدومون سيتم تخطيهم (بدون تاريخ ميلاد صحيح أو خارج النطاق): ${totalSkipped}` : '';
+                    if (!confirm(`السنة الدراسية ${schoolYear.key}\nعدد المخدومين: ${people.length}\nعدد من ستتغير مرحلتهم: ${plans.length}${skippedText}\n\nتأكيد بدء النقل؟`)) return;
 
-                    let processed = 0;
                     let changed = 0;
                     for (let i = 0; i < plans.length; i += 30) {
                         const chunk = plans.slice(i, i + 30);
@@ -1199,7 +1221,6 @@
                             });
                         });
                         await batch.commit();
-                        processed += chunk.length;
                         changed += chunk.length;
                     }
                     if (status) status.textContent = `اكتملت نهاية الموسم. تغيّرت مرحلة ${changed} مخدومًا.`;
@@ -1290,7 +1311,7 @@
                     if (!confirm('هل تريد استعادة النسخة الاحتياطية؟')) return;
                     const entries = [];
                     expected.forEach(name => { if (payload.collections[name]) payload.collections[name].forEach(item => entries.push({ collection: name, item })); });
-                    payload.settings.forEach(item => entries.push({ collection: SETTINGS_COLLECTION, item }));
+                    (payload.settings || []).forEach(item => entries.push({ collection: SETTINGS_COLLECTION, item }));
                     for (let i = 0; i < entries.length; i += 250) {
                         const batch = db.batch();
                         entries.slice(i, i + 250).forEach(entry => {
@@ -1298,6 +1319,7 @@
                         });
                         await batch.commit();
                     }
+                    counterSynced = false;
                     if (status) status.textContent = 'اكتملت الاستعادة بنجاح.';
                     alert('اكتملت الاستعادة بنجاح.');
                 } catch (err) {
@@ -1335,8 +1357,9 @@
                     localCache.makhdomin = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                     localCache.makhdomin.sort((a, b) => (parseInt(a.code) || 0) - (parseInt(b.code) || 0));
                     setConnectionState('makhdomin', true);
+                    syncCounterWithHighestCode();
                     queueRender(['stats', 'makhdomin', 'birthdays']);
-                }, err => {
+                }, () => {
                     setConnectionState('makhdomin', false);
                 });
 
@@ -1346,7 +1369,7 @@
                     localCache.phones = map;
                     setConnectionState('phones', true);
                     queueRender(['makhdomin']);
-                }, err => {
+                }, () => {
                     setConnectionState('phones', false);
                 });
 
@@ -1354,7 +1377,7 @@
                     localCache.khodam = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                     setConnectionState('khodam', true);
                     queueRender(['stats', 'khodam']);
-                }, err => {
+                }, () => {
                     setConnectionState('khodam', false);
                 });
 
@@ -1381,19 +1404,30 @@
                 renderParts([]);
             };
 
-            window.openAddModal = function(type) {
+            window.openAddModal = function(type, editId = '') {
+                document.getElementById('add-form').reset();
                 document.getElementById('form-type').value = type;
+                document.getElementById('edit-makhdom-id').value = editId || '';
                 const dobGroup = document.getElementById('group-dob');
                 const dobInput = document.getElementById('input-dob');
                 const optAll = document.getElementById('opt-all-stages');
                 if (type === 'makhdom') {
-                    document.getElementById('modal-title').innerText = 'إضافة مخدوم جديد';
+                    document.getElementById('modal-title').innerText = editId ? 'تعديل بيانات المخدوم' : 'إضافة مخدوم جديد';
                     document.getElementById('label-name').innerText = 'اسم المخدوم بالكامل';
                     document.getElementById('label-stage').innerText = 'المرحلة الكشفية';
                     document.getElementById('label-phone').innerText = 'رقم الهاتف / ولي الأمر';
                     dobGroup.style.display = 'block';
                     dobInput.required = true;
                     optAll.style.display = 'none';
+                    if (editId) {
+                        const m = localCache.makhdomin.find(x => x.id === editId);
+                        if (m) {
+                            document.getElementById('input-name').value = m.name || '';
+                            document.getElementById('input-stage').value = normalizeStage(m.stage) || 'براعم';
+                            document.getElementById('input-dob').value = m.dob || '';
+                            document.getElementById('input-phone').value = localCache.phones.get(editId) || '';
+                        }
+                    }
                 } else {
                     document.getElementById('modal-title').innerText = 'إضافة خادم جديد';
                     document.getElementById('label-name').innerText = 'اسم الخادم بالكامل';
@@ -1419,12 +1453,26 @@
                 btnSubmit.innerText = 'جاري الحفظ...';
 
                 const type = document.getElementById('form-type').value;
+                const editId = document.getElementById('edit-makhdom-id').value;
                 const name = document.getElementById('input-name').value.trim();
                 const stage = document.getElementById('input-stage').value;
                 const phone = document.getElementById('input-phone').value.trim();
 
                 if (type === 'makhdom') {
                     const dob = document.getElementById('input-dob').value;
+                    if (editId) {
+                        const batch = db.batch();
+                        batch.update(db.collection(COLLECTION_MAKHDOMIN).doc(editId), { name, stage, dob });
+                        batch.set(db.collection(COLLECTION_PHONES).doc(editId), { phone, makhdomId: editId }, { merge: true });
+                        batch.commit().then(() => {
+                            alert('تم تحديث بيانات المخدوم بنجاح!');
+                            document.getElementById('add-form').reset();
+                            window.closeModal('addModal');
+                        }).catch(err => alert('حدث خطأ أثناء التحديث: ' + err.message))
+                          .finally(() => { btnSubmit.disabled = false; btnSubmit.innerText = 'حفظ البيانات'; });
+                        return;
+                    }
+
                     const counterRef = db.doc(COUNTER_DOC);
                     db.collection(COLLECTION_MAKHDOMIN).orderBy('code', 'desc').limit(1).get().then(maxSnap => {
                         const highestExistingCode = maxSnap.empty ? 0 : (parseInt(maxSnap.docs[0].data().code, 10) || 0);
@@ -1511,26 +1559,51 @@
                 try {
                     const sameDateSnap = await db.collection(COLLECTION_ATTENDANCE).where('date', '==', date).get();
                     const sameDate = sameDateSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })).filter(s => s.recordType === 'session');
-                    const lockedStages = new Set(sameDate.filter(s => s.status === 'confirmed').flatMap(s => s.selectedStages || []));
-                    const blocked = selectedStages.filter(stage => lockedStages.has(stage));
-                    const available = selectedStages.filter(stage => !lockedStages.has(stage));
-                    if (!available.length) throw new Error(`المرحلة ${blocked.join(' و ')} تم تأكيدها بالفعل في هذا التاريخ، والجلسات المؤكدة مقفولة.`);
-                    if (blocked.length) alert(`تم استبعاد المرحلة التي أُغلقت بالفعل: ${blocked.join('، ')}. سيتم فتح/دمج باقي المراحل فقط.`);
+
+                    const confirmedOverlaps = sameDate.filter(s =>
+                        s.status === 'confirmed' &&
+                        (s.selectedStages || []).some(st => selectedStages.includes(normalizeStage(st)))
+                    );
+                    const carryOverPresent = new Set();
+                    if (confirmedOverlaps.length) {
+                        const overlapStages = new Set();
+                        confirmedOverlaps.forEach(s => {
+                            (s.selectedStages || []).forEach(st => {
+                                const norm = normalizeStage(st);
+                                if (selectedStages.includes(norm)) overlapStages.add(norm);
+                            });
+                            (s.presentIds || []).forEach(pid => carryOverPresent.add(pid));
+                        });
+                        alert(`تنبيه دمج: المرحلة (${[...overlapStages].join('، ')}) لها جلسة مؤكدة اليوم، سيتم دمج الحاضرين معاً تلقائياً عند التأكيد دون تكرار الغياب.`);
+                    }
+
                     let draft = sameDate.find(s => s.status === 'draft');
                     if (draft) {
                         const draftRef = db.collection(COLLECTION_ATTENDANCE).doc(draft.id);
                         await db.runTransaction(async tx => {
                             const currentSnap = await tx.get(draftRef);
-                            if (!currentSnap.exists || currentSnap.data().status !== 'draft') throw new Error('المسودة تم تأكيدها بالفعل من جهاز آخر. حدّث الصفحة ثم افتح جلسة جديدة للمراحل غير المقفولة.');
+                            if (!currentSnap.exists || currentSnap.data().status !== 'draft') throw new Error('المسودة تم تأكيدها بالفعل من جهاز آخر. حدّث الصفحة ثم افتح جلسة جديدة.');
                             const currentStages = currentSnap.data().selectedStages || [];
-                            const mergedStages = [...new Set([...currentStages, ...available])].filter(stage => !lockedStages.has(stage));
-                            tx.update(draftRef, { selectedStages: mergedStages, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                            const mergedStages = [...new Set([...currentStages.map(normalizeStage), ...selectedStages])];
+                            const mergedPresent = [...new Set([...(currentSnap.data().presentIds || []), ...carryOverPresent])];
+                            tx.update(draftRef, { selectedStages: mergedStages, presentIds: mergedPresent, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
                         });
                         const fresh = await draftRef.get();
                         activeAttendanceSession = { id: fresh.id, ...fresh.data() };
                     } else {
                         const ref = db.collection(COLLECTION_ATTENDANCE).doc();
-                        const data = { recordType: 'session', status: 'draft', date, selectedStages: available, presentIds: [], absentIds: [], roster: [], createdBy: firebase.auth().currentUser?.uid || '', createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+                        const data = {
+                            recordType: 'session',
+                            status: 'draft',
+                            date,
+                            selectedStages,
+                            presentIds: [...carryOverPresent],
+                            absentIds: [],
+                            roster: [],
+                            createdBy: firebase.auth().currentUser?.uid || '',
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        };
                         await ref.set(data);
                         activeAttendanceSession = { id: ref.id, ...data, createdAt: new Date() };
                     }
@@ -1656,39 +1729,58 @@
             window.confirmAttendanceSession = async function() {
                 if (!activeAttendanceSession || attendanceSessionBusy) return;
                 const session = activeAttendanceSession;
-                const stages = session.selectedStages || [];
+                const stages = (session.selectedStages || []).map(normalizeStage);
                 const presentIds = [...new Set(getSessionPresentIds())];
                 if (!stages.length) { alert('لا توجد مراحل محددة في الجلسة.'); return; }
-                if (!confirm(`تأكيد نهائي لجلسة ${session.date}؟\nالمراحل: ${stages.join('، ')}\nالحاضرون: ${presentIds.length}\nكل عضو آخر في هذه المراحل سيُسجل غائبًا.\nبعد التأكيد لن يمكن تعديل الجلسة.`)) return;
+                if (!confirm(`تأكيد نهائي لجلسة ${session.date}؟\nالمراحل: ${stages.join('، ')}\nالحاضرون: ${presentIds.length}\nكل عضو آخر في هذه المراحل سيُسجل غائبًا (وإذا وُجدت جلسة مؤكدة لنفس المرحلة اليوم فسيتم دمجهما).`)) return;
                 attendanceSessionBusy = true;
                 const btn = document.getElementById('confirm-attendance-session-btn');
                 if (btn) { btn.disabled = true; btn.innerText = 'جاري اعتماد الحضور والغياب...'; }
                 try {
-                    const peopleSnap = await db.collection(COLLECTION_MAKHDOMIN).get();
+                    const [peopleSnap, sameDateSnap] = await Promise.all([
+                        db.collection(COLLECTION_MAKHDOMIN).get(),
+                        db.collection(COLLECTION_ATTENDANCE).where('date', '==', session.date).get()
+                    ]);
+
+                    const confirmedOverlaps = sameDateSnap.docs
+                        .map(d => ({ id: d.id, ...d.data() }))
+                        .filter(s => s.recordType === 'session' && s.status === 'confirmed' && (s.selectedStages || []).some(st => stages.includes(normalizeStage(st))));
+
+                    const mergedStagesSet = new Set(stages);
+                    const mergedPresentSet = new Set(presentIds);
+                    confirmedOverlaps.forEach(old => {
+                        (old.selectedStages || []).forEach(st => mergedStagesSet.add(normalizeStage(st)));
+                        (old.presentIds || []).forEach(pid => mergedPresentSet.add(pid));
+                    });
+                    const finalStages = [...mergedStagesSet];
+
                     const roster = peopleSnap.docs.map(doc => {
                         const p = doc.data();
                         return { id: doc.id, stage: normalizeStage(p.stage) };
-                    }).filter(p => stages.includes(p.stage));
+                    }).filter(p => finalStages.includes(p.stage));
                     const rosterIds = new Set(roster.map(p => p.id));
-                    const payloadSize = JSON.stringify(roster).length + JSON.stringify(presentIds).length;
+
+                    const payloadSize = JSON.stringify(roster).length + JSON.stringify([...mergedPresentSet]).length;
                     if (payloadSize > 850000) throw new Error('عدد الأعضاء المختارين كبير جدًا لحفظ جلسة واحدة. قسّم المراحل إلى جلستين.');
+
                     const ref = db.collection(COLLECTION_ATTENDANCE).doc(session.id);
                     let finalPresentIds = [];
                     let finalAbsentIds = [];
                     await db.runTransaction(async tx => {
                         const snap = await tx.get(ref);
                         if (!snap.exists || snap.data().status !== 'draft') throw new Error('هذه الجلسة لم تعد مسودة؛ ربما أكدها خادم آخر.');
-                        const latestStages = [...(snap.data().selectedStages || [])].sort();
-                        const expectedStages = [...stages].sort();
-                        if (JSON.stringify(latestStages) !== JSON.stringify(expectedStages)) throw new Error('تم تعديل المراحل في جلسة أخرى أثناء التأكيد. حدّث الجلسة وراجع قائمة الأعضاء ثم أعد التأكيد.');
                         const latestIds = Array.isArray(snap.data().presentIds) ? snap.data().presentIds : [];
-                        finalPresentIds = [...new Set(latestIds)].filter(id => rosterIds.has(id));
+                        latestIds.forEach(id => mergedPresentSet.add(id));
+                        finalPresentIds = [...mergedPresentSet].filter(id => rosterIds.has(id));
                         finalAbsentIds = roster.filter(person => !finalPresentIds.includes(person.id)).map(person => person.id);
                         tx.update(ref, {
-                            status: 'confirmed', locked: true, roster, presentIds: finalPresentIds, absentIds: finalAbsentIds,
+                            status: 'confirmed', locked: true, selectedStages: finalStages, roster, presentIds: finalPresentIds, absentIds: finalAbsentIds,
                             confirmedBy: firebase.auth().currentUser?.uid || '',
                             confirmedAt: firebase.firestore.FieldValue.serverTimestamp(),
                             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        confirmedOverlaps.forEach(old => {
+                            if (old.id !== session.id) tx.delete(db.collection(COLLECTION_ATTENDANCE).doc(old.id));
                         });
                     });
                     const absentCount = Math.max(0, roster.length - finalPresentIds.length);
@@ -1697,7 +1789,7 @@
                     document.getElementById('attendance-search-input').value = '';
                     document.getElementById('attendance-search-results').innerHTML = '';
                     renderAttendanceDrafts();
-                    alert(`تم قفل الجلسة بنجاح.\nالحضور: ${finalPresentIds.length}\nالغياب: ${absentCount}\nلم يتم تعديل أي بيانات أساسية للمخدومين.`);
+                    alert(`تم قفل الجلسة بنجاح.\nالحضور: ${finalPresentIds.length}\nالغياب: ${absentCount}\n${confirmedOverlaps.length ? 'تم دمج الجلسات المتطابقة في نفس اليوم بدون تكرار الغياب.' : ''}`);
                 } catch (err) { console.error('Confirm session error:', err); alert('تعذر تأكيد الجلسة: ' + (err.message || err)); }
                 finally { attendanceSessionBusy = false; if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-lock"></i> تأكيد انتهاء تسجيل اليوم وقفل الجلسة'; } }
             };
@@ -1776,7 +1868,10 @@
                         <td>${escapeHtml(m.name)}</td>
                         <td><span class="badge">${escapeHtml(m.stage)}</span></td>
                         <td>${escapeHtml(phone)}</td>
-                        <td><button class="btn btn-danger btn-action" onclick="window.deleteItem('makhdomin','${escapeHtml(m.id)}')"><i class="fa-solid fa-trash"></i></button></td>
+                        <td style="display:flex;gap:4px;">
+                            <button class="btn btn-secondary-gray btn-action" onclick="window.openAddModal('makhdom','${escapeHtml(m.id)}')"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger btn-action" onclick="window.deleteItem('makhdomin','${escapeHtml(m.id)}')"><i class="fa-solid fa-trash"></i></button>
+                        </td>
                     </tr>`;
                 }).join('');
                 updatePagination(filtered.length);
@@ -1865,3 +1960,4 @@
 
 </body>
 </html>
+```
